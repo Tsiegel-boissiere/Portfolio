@@ -78,13 +78,13 @@
 
         <div class="item-section">
         <button class="item" data-window="about">
-          <img class="item-icon" src="assets/icons_32x32/text_file.png" alt="">
+          <img class="item-icon" src="Assets/icons_32x32/text_file.png" alt="">
           <span class="item-label">À propos</span>
         </button>
 
 
         <button class="item" data-window="projets">
-          <img class="item-icon" src="assets/icons_32x32/text_file.png" alt="">
+          <img class="item-icon" src="Assets/icons_32x32/workspace.png" alt="">
           <span class="item-label">Projets</span>
         </button>
         </div>
@@ -93,15 +93,278 @@
 
     <section class="window" id="about" aria-labelledby="about-title">
         <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
             <span class="window-title" id="about-title">À propos</span>
-            <button class="close-button" aria-label="Fermer">×</button>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
         </div>
         <div class="window-content">
             <div class="document">
-                <h1>À propos de moi</h1>
-                <p>Bienvenue sur mon portfolio !</p>
+                <h1>À propos</h1>
+                <p>Votre texte ici.</p>
             </div>
         </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window" id="projets" aria-labelledby="projets-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="projets-title">Projets</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <div class="project-browser">
+                <div class="project-toolbar">
+                    <img src="Assets/icons_32x32/workspace.png" alt="">
+                    <span>Bureau</span>
+                    <span class="project-path-separator">›</span>
+                    <strong>Projets</strong>
+                </div>
+                <div class="project-list-header" aria-hidden="true">
+                    <span>Nom</span>
+                    <span>Année</span>
+                    <span>Équipe</span>
+                </div>
+                <div class="project-list">
+                    <button class="project-entry" type="button" data-project="deicide" data-window="project-detail-deicide">
+                        <span class="project-name"><img src="Assets/icons_32x32/Icon_Deicide_Project.png" alt=""><span>Deicide</span></span>
+                        <span class="project-year">2026</span>
+                        <span class="project-team">BUT MMI</span>
+                    </button>
+                    <button class="project-entry" type="button" data-project="maquette-figma" data-window="project-detail-maquette-figma">
+                        <span class="project-name"><img src="Assets/icons_32x32/Icon_Figma_Project.png" alt=""><span>Maquette Figma</span></span>
+                        <span class="project-year">2026</span>
+                        <span class="project-team">BUT MMI</span>
+                    </button>
+                    <button class="project-entry" type="button" data-project="karst" data-window="project-detail-karst">
+                        <span class="project-name"><img src="Assets/icons_32x32/movie.png" alt=""><span>Karst</span></span>
+                        <span class="project-year">2026</span>
+                        <span class="project-team">BUT MMI</span>
+                    </button>
+                    <button class="project-entry" type="button" data-project="conference-the-longing" data-window="project-detail-conference-the-longing">
+                        <span class="project-name"><img src="Assets/icons_32x32/Icon_The_Longing_Project.png" alt=""><span>Conférence The Longing</span></span>
+                        <span class="project-year">2026</span>
+                        <span class="project-team">BUT MMI</span>
+                    </button>
+                    <button class="project-entry" type="button" data-project="thomas-os" data-window="project-detail-thomas-os">
+                        <span class="project-name"><img src="Assets/icons_32x32/workspace.png" alt=""><span>Thomas_OS</span></span>
+                        <span class="project-year">2026</span>
+                        <span class="project-team">BUT MMI</span>
+                    </button>
+                </div>
+                <div class="project-status" aria-live="polite">5 dossiers — double-cliquez sur un dossier pour l’ouvrir</div>
+            </div>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window project-detail-window" id="project-detail-deicide" aria-labelledby="project-detail-deicide-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="project-detail-deicide-title">Deicide</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <article class="project-detail">
+                <header class="project-header project-banner-header">
+                    <div class="project-icon-frame">
+                        <img class="project-art-icon" src="Assets/icons_32x32/Icon_Deicide_Project.png" alt="Icône du projet Deicide">
+                    </div>
+                    <img class="project-banner" src="Assets/Assets_projets/Deicide/Deicide_Banner.png" alt="Bannière du projet Deicide">
+                </header>
+                <section class="project-copy">
+                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                </section>
+                <figure class="project-media project-media-video">
+                    <video src="jeux/deicide/demo.mp4" controls muted playsinline preload="metadata"></video>
+                    <figcaption>Démo de gameplay</figcaption>
+                </figure>
+                <section class="project-copy project-copy-secondary">
+                    <h2>Informations</h2>
+                    <dl class="project-metadata">
+                        <div><dt>Année</dt><dd>2026</dd></div>
+                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                    </dl>
+                </section>
+                <div class="project-actions">
+                    <button class="open-gdd-button play-button" type="button" data-window="game-deicide">▶ Jouer à Deicide</button>
+                    <button class="open-gdd-button" type="button" data-window="gdd-deicide">Ouvrir le GDD</button>
+                </div>
+            </article>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window gdd-window" id="gdd-deicide" aria-labelledby="gdd-deicide-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="gdd-deicide-title">GDD — Deicide</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content gdd-content">
+            <img class="gdd-document" src="Assets/Assets_projets/Deicide/GDD_Deicide_webp.webp" alt="Game Design Document du projet Deicide">
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window game-window" id="game-deicide" aria-labelledby="game-deicide-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="game-deicide-title">DEICIDE</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content game-content">
+            <iframe class="game-frame" title="DEICIDE, jeu jouable" data-src="jeux/deicide/index.html" allow="fullscreen; autoplay"></iframe>
+            <p class="game-controls">
+                <span>Q/D : se déplacer</span>
+                <span>Z/S : viser</span>
+                <span>Espace : sauter</span>
+                <span>F ou clic gauche : tirer</span>
+                <span>Maj : dash</span>
+                <span>Échap : pause</span>
+                <span class="game-hint">Cliquez dans le jeu pour utiliser le clavier</span>
+            </p>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window project-detail-window" id="project-detail-maquette-figma" aria-labelledby="project-detail-maquette-figma-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="project-detail-maquette-figma-title">Maquette Figma</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <article class="project-detail">
+                <header class="project-header">
+                    <div class="project-icon-frame">
+                        <img class="project-art-icon" src="Assets/icons_32x32/Icon_Figma_Project.png" alt="">
+                    </div>
+                    <h1 class="project-art-title">Maquette Figma</h1>
+                </header>
+                <section class="project-copy">
+                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                </section>
+                <figure class="project-media project-media-video">
+                    <iframe src="https://embed.figma.com/design/sw4l5fsevLj3vEWPRTd0Eb/Projet-Figma-Sorti-z?node-id=103-487&amp;embed-host=share" title="Maquette Figma interactive" loading="lazy" allowfullscreen></iframe>
+                    <figcaption><a href="https://www.figma.com/design/sw4l5fsevLj3vEWPRTd0Eb/Projet-Figma-Sorti-z?node-id=103-487" target="_blank" rel="noopener">Ouvrir dans Figma</a></figcaption>
+                </figure>
+                <section class="project-copy project-copy-secondary">
+                    <h2>Informations</h2>
+                    <dl class="project-metadata">
+                        <div><dt>Année</dt><dd>2026</dd></div>
+                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                    </dl>
+                </section>
+            </article>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window project-detail-window" id="project-detail-karst" aria-labelledby="project-detail-karst-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="project-detail-karst-title">Karst</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <article class="project-detail">
+                <header class="project-header">
+                    <div class="project-icon-frame">
+                        <img class="project-art-icon" src="Assets/icons_32x32/movie.png" alt="">
+                    </div>
+                    <h1 class="project-art-title">Karst</h1>
+                </header>
+                <section class="project-copy">
+                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                </section>
+                <figure class="project-media project-media-video">
+                    <iframe src="https://www.youtube-nocookie.com/embed/IH5PeVFpBm4" title="Court-métrage sur YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <figcaption><a href="https://www.youtube.com/watch?v=IH5PeVFpBm4" target="_blank" rel="noopener">Voir sur YouTube</a></figcaption>
+                </figure>
+                <section class="project-copy project-copy-secondary">
+                    <h2>Informations</h2>
+                    <dl class="project-metadata">
+                        <div><dt>Année</dt><dd>2026</dd></div>
+                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                    </dl>
+                </section>
+            </article>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window project-detail-window" id="project-detail-conference-the-longing" aria-labelledby="project-detail-conference-the-longing-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="project-detail-conference-the-longing-title">Conférence The Longing</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <article class="project-detail">
+                <header class="project-header">
+                    <div class="project-icon-frame">
+                        <img class="project-art-icon" src="Assets/icons_32x32/Icon_The_Longing_Project.png" alt="">
+                    </div>
+                    <h1 class="project-art-title">Conférence The Longing</h1>
+                </header>
+                <section class="project-copy">
+                    <p class="project-detail-note">Réalisation d’une <strong>conférence</strong> autour du <strong>jeu vidéo The Longing</strong>, questionnant la <strong>place du joueur</strong>, la <strong>notion de jeu</strong> ainsi que son <strong>rapport au temps</strong>. Ce <strong>projet personnel</strong> comprenait <strong>l’écriture</strong>, la création du <strong>support visuel</strong> ainsi que la <strong>mise en voix</strong> et la <strong>présentation de la conférence</strong>.</p>
+                </section>
+                <figure class="project-media">
+                    <figcaption>Image ou vidéo du projet</figcaption>
+                </figure>
+                <section class="project-copy project-copy-secondary">
+                    <h2>Informations</h2>
+                    <dl class="project-metadata">
+                        <div><dt>Année</dt><dd>2026</dd></div>
+                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                    </dl>
+                </section>
+            </article>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window project-detail-window" id="project-detail-thomas-os" aria-labelledby="project-detail-thomas-os-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="project-detail-thomas-os-title">Thomas_OS</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <article class="project-detail">
+                <header class="project-header">
+                    <div class="project-icon-frame">
+                        <img class="project-art-icon" src="Assets/icons_32x32/workspace.png" alt="">
+                    </div>
+                    <h1 class="project-art-title">Thomas_OS</h1>
+                </header>
+                <section class="project-copy">
+                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                </section>
+                <figure class="project-media">
+                    <figcaption>Image ou vidéo du projet</figcaption>
+                </figure>
+                <section class="project-copy project-copy-secondary">
+                    <h2>Informations</h2>
+                    <dl class="project-metadata">
+                        <div><dt>Année</dt><dd>2026</dd></div>
+                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                    </dl>
+                </section>
+            </article>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
     </section>
 
 <script src="script.js"></script>
