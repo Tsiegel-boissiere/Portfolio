@@ -1,9 +1,8 @@
 :root {
-  --menu-height: 30px;
-  --desktop-color: #9999cc;
-  --menu-color: #dedede;
-  --highlight: #333399;
-  /* épaisseur du cadre sombre autour du système (reprise par les fenêtres agrandies) */
+  --menu-height: 40px;
+  --desktop-color: #c6bbfa;;
+  --menu-color: #dbdbdb;
+  --highlight: #3038d6;
   --frame-top: 8px;
   --frame-side: 16px;
   --frame-bottom: 16px;
@@ -68,6 +67,7 @@ body {
   --label-bg: #ceccccb0;
   --img-filter: none;
 
+
   display: grid;
   justify-items: center;
   padding: 0;
@@ -79,7 +79,7 @@ body {
 
 .item-selected {
   --label-color: white;
-  --label-bg: black;
+  --label-bg: #3038d6;
   --img-filter: brightness(0.25);
 }
 
@@ -88,6 +88,9 @@ body {
   height: 64px;
   image-rendering: pixelated;
   filter: var(--img-filter);
+  filter: var(--img-unfocused brightness(0.25));
+  
+
 }
 
 .item-label {
@@ -158,13 +161,12 @@ body {
   top: var(--top, 60px);
   width: min(500px, 90%);
   height: min(400px, 80%);
-  /* jamais plus grande que le bureau, même après un redimensionnement à la main */
   max-width: calc(100vw - 2 * var(--frame-side));
   max-height: calc(100% - var(--frame-top) - var(--menu-height) - var(--frame-bottom));
-  background: #dedede;
-  border: 1px solid #222;
+  background: var(--menu-color);
+  border: 1px solid black;
   outline: 1px solid black;
-  box-shadow: 2px 2px 0 #222, inset 1px 1px 0 #fff, inset -1px -1px 0 #999;
+  box-shadow: 3px 2px 2px #782081;
 }
 
 .window.open {
@@ -188,7 +190,7 @@ body {
 }
 .titlebar:active { cursor: grabbing; }
 
-.titlebar::before {                   /* les rayures */
+.titlebar::before {                   /* GRILLE DE LA BARRE DE TITRE DES FENETRES */
   content: "";
   position: absolute;
   inset: 5px 6px;
@@ -200,7 +202,7 @@ body {
   flex: 1;
   max-width: 50%;
   padding: 0 0.75rem;
-  background: #dedede;                /* masque les rayures derrière le texte */
+  background: var(--menu-color);                /* masque les rayures derrière le texte */
   font-size: 0.8rem;
   font-weight: bold;
   text-align: center;
@@ -209,39 +211,57 @@ body {
   text-overflow: ellipsis;
 }
 
-/* --- Boutons --- */
+/* LES BOUTONS DU HEADER DES FENETRES */
 .window-button {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 13px;
-  height: 13px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   background: #eee;
   border: 1px solid black;
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #999;
   cursor: pointer;
 }
-.window-button:active { background: #888; }
-.window-button:focus-visible { outline: 2px solid var(--highlight); outline-offset: 1px; }
 
-.close-button    { left: 8px; }
-.maximize-button { right: 28px; }
-.minimize-button { right: 8px; }
+.window-button:hover { background: var(--highlight); color: #3038d6; }
+.window-button:active { background: #4f79ee; color: #4f79ee; }
+.window-button.close-button:active { background: #929292; color: #929292 }
 
-.maximize-button::after {             /* petit carré dans le carré */
+.close-button    { left: 10px; }
+.maximize-button { right: 40px; }
+.minimize-button { right: 10px; }
+
+.maximize-button::after {             /* ICONE DU BOUTON MAXIMISER */
   content: "";
   position: absolute;
-  top: 2px; left: 2px;
-  width: 5px; height: 5px;
+  top: 3px; bottom: 3px; left: 3px; right: 2px;
+  width: 10px; height: 10px;
   border: 1px solid black;
 }
 .minimize-button::after {             /* un trait horizontal */
   content: "";
   position: absolute;
-  left: 2px; right: 2px; top: 5px;
-  border-top: 1px solid black;
+  left: 2px; right: 2px; top: 14px; 
+  border-top: 2px solid black;
 }
+
+.close-button::after {
+  content :"✕";
+  position:absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inset: 0;
+  color:rgb(0, 0, 0);
+
+}
+
+.close-button:hover::after {
+  background: rgb(243, 59, 59);
+}
+
+
 
 /* --- Contenu --- */
 .window-content {
@@ -269,18 +289,20 @@ body {
   height: auto !important;
   border-radius: 0 0 8px 8px;                     /* suit les coins arrondis du bureau */
 }
+/* Bouton resize qu'il faut retravailler */
 
 .resize-handle {
   position: absolute;
   z-index: 1;
   right: 2px;
-  bottom: 2px;
+  bottom: 6px;
+  right: 6px;
   width: 20px;
   height: 20px;
   padding: 0;
-  border: 1px solid #666;
+  border: 1px solid black;
   background:
-    repeating-linear-gradient(135deg, transparent 0 3px, #666 3px 4px, transparent 4px 6px);
+    repeating-linear-gradient(135deg, transparent 0 3px, #666 3px 6px, transparent 4px 6px);
 
   cursor: nwse-resize;
   touch-action: none;
@@ -289,12 +311,15 @@ body {
 .window.maximized .resize-handle,
 .window.minimized .resize-handle { display: none; }
 
-.window.unfocused .window-title { color: #777; }
-.window.unfocused .titlebar::before { display: none; }
+/* Permet de griser les éléments d'une fenêtre pas sélécitonnée*/ 
 
-.window.unfocused .titlebar { background: #666; }
+.window.unfocused .window-title { color: #777;}
 
-.close-button:hover { background: #ff0000; }
+.window.unfocused .titlebar { filter: grayscale(100%); }
+.window.unfocused .window-button { display: none; }
+.window.unfocused .resize-handle { display: none; }
+.window.unfocused .window-content { filter: brightness(0.75) grayscale(100%); }
+
 
 #projets {
   --left: 24px;
@@ -305,7 +330,6 @@ body {
 
 .project-detail-window {
   --detail-width: min(700px, calc(100vw - 40px));
-  /* décalée vers la droite, mais jamais au point de dépasser de l'écran (20px de marge) */
   --left: max(20px, min(38vw, 470px, calc(100vw - var(--detail-width) - 20px)));
   --top: 85px;
   width: var(--detail-width);
@@ -360,7 +384,7 @@ body {
 }
 
 .project-list-header {
-  background: #dedede;
+  background: var(--menu-color);
   border-bottom: 1px solid #aaa;
   color: #555;
 }
@@ -384,7 +408,7 @@ body {
 }
 
 .project-entry:hover { background: #e9e9f4; }
-.project-entry.selected { background: #333399; color: white; }
+.project-entry.selected { background: var(--highlight); color: white; }
 .project-entry:focus-visible { outline: 1px dotted #111; outline-offset: -2px; }
 
 .project-name {
@@ -476,7 +500,7 @@ body {
   justify-self: center;
   padding: 6px 12px;
   border: 1px solid #222;
-  background: #dedede;
+  background: var(--menu-color);
   box-shadow: inset 1px 1px #fff, inset -1px -1px #999;
   color: #111;
   font: inherit;
@@ -611,7 +635,7 @@ body {
   gap: 4px 16px;
   margin: 0;
   padding: 6px 10px;
-  background: #dedede;
+  background: var(--menu-color);
   border-top: 1px solid black;
   font-size: 12px;
 }
