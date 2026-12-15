@@ -87,7 +87,12 @@
           <img class="item-icon" src="_assets/images/os/icons/workspace.png" alt="">
           <span class="item-label">Projets</span>
         </button>
-        </div>
+
+        <a class="item" data-window="github" href="https://github.com/Tsiegel-boissiere" target="_blank" style="text-decoration: none;" rel="noopener noreferrer">
+            <img class="item-icon" src="_assets/images/os/icons/github.png" alt="">
+            <span class="item-label">GitHub</span>
+        </a>
+    </div>
     </main>
     </div>
 
@@ -101,6 +106,8 @@
         <div class="window-content">
             <div class="document">
                 <h1>À propos</h1>
+                    <img src="_assets\images\os\photo\photo\Me2.J" alt="Ma photo" style="max-width: 100%; height: auto;">
+                </a>
                 <p>Votre texte ici.</p>
             </div>
         </div>
@@ -139,7 +146,7 @@
                         <span class="project-team">BUT MMI</span>
                     </button>
                     <button class="project-entry" type="button" data-project="karst" data-window="project-detail-karst">
-                        <span class="project-name"><img src="_assets/images/os/icons/movie.png" alt=""><span>Karst</span></span>
+                        <span class="project-name"><img src="_assets/images/os/icons/movie.png" alt=""><span>Cinéma</span></span>
                         <span class="project-year">2026</span>
                         <span class="project-team">BUT MMI</span>
                     </button>
@@ -154,7 +161,6 @@
                         <span class="project-team">BUT MMI</span>
                     </button>
                 </div>
-                <div class="project-status" aria-live="polite">5 dossiers — double-cliquez sur un dossier pour l’ouvrir</div>
             </div>
         </div>
         <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
@@ -162,7 +168,7 @@
 
     <section class="window project-detail-window" id="project-detail-deicide" aria-labelledby="project-detail-deicide-title">
         <div class="titlebar">
-            <button class="window-button close-button" aria-label="Fermer"></button>
+            <button class="window-button close-button" aria-label="Fermer">✕</button>
             <span class="window-title" id="project-detail-deicide-title">Deicide</span>
             <button class="window-button maximize-button" aria-label="Agrandir"></button>
             <button class="window-button minimize-button" aria-label="Réduire"></button>
@@ -170,23 +176,37 @@
         <div class="window-content">
             <article class="project-detail">
                 <header class="project-header project-banner-header">
-                    <div class="project-icon-frame">
-                        <img class="project-art-icon" src="_assets/images/os/icons/Icon_Deicide_Project.png" alt="Icône du projet Deicide">
-                    </div>
-                    <img class="project-banner" src="_assets/images/games/Deicide_Banner.png" alt="Bannière du projet Deicide">
+                    <img class="project-banner" src="_assets/images/games/Deicide_Banner.png" alt="">
                 </header>
                 <section class="project-copy">
-                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                    <p class="project-important-note">Présentation :</p>
+                        <p class="project-detail-note">Deicide est un jeu vidéo qui a été réalisé en groupe de 3 sur 2 semaines dans le cadre du BUT MMI, nous avons utilisé un framework JavaScript nommé Phaser ainsi que Tiled pour la création de la carte.</p>
+                     <p></p>
+                    <p class="project-important-note">But du jeu :</p>
+                        <p class="project-detail-note">L'objectif de Deicide est de grimper une tour composée de trois niveaux
+                        remplis de monstres qui auront comme but de vous stopper lors de votre ascension pour aller défaire le dieu de la lumière.</p>
+                        <p></p>
+                    <p class="project-important-note">Gameplay : </p>
+                     <p class="project-detail-note">Deicide est un jeu d'action plateformer en 2D où le principal gameplay se base sur la maîtrise des sauts et des dashs afin d'optimiser
+                    au mieux les déplacements et de venir à bout de la tour le plus rapidement possible avec le meilleur score.</p>
+                        <p></p>
+                    <p class="project-important-note">Rôles :</p>
+                        <p></p>
+                    <p class="project-detail-note">-> Game design et création des différentes mécaniques</p>
+                    <p class="project-detail-note">-> Level design et implémentation des ennemis</p>
+                    <p class="project-detail-note">-> Création des visuels de présentation du jeu et du Game design document</p>
+
                 </section>
                 <figure class="project-media project-media-video">
                     <video src="jeux/deicide/demo.mp4" controls muted playsinline preload="metadata"></video>
-                    <figcaption>Démo de gameplay</figcaption>
                 </figure>
                 <section class="project-copy project-copy-secondary">
                     <h2>Informations</h2>
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
-                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Nombre d'heure</dt><dd>60h</dd></div>
+
                     </dl>
                 </section>
                 <div class="project-actions">
@@ -220,15 +240,6 @@
         </div>
         <div class="window-content game-content">
             <iframe class="game-frame" title="DEICIDE, jeu jouable" data-src="jeux/deicide/index.html" allow="fullscreen; autoplay"></iframe>
-            <p class="game-controls">
-                <span>Q/D : se déplacer</span>
-                <span>Z/S : viser</span>
-                <span>Espace : sauter</span>
-                <span>F ou clic gauche : tirer</span>
-                <span>Maj : dash</span>
-                <span>Échap : pause</span>
-                <span class="game-hint">Cliquez dans le jeu pour utiliser le clavier</span>
-            </p>
         </div>
         <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
     </section>
@@ -242,27 +253,47 @@
         </div>
         <div class="window-content">
             <article class="project-detail">
-                <header class="project-header">
-                    <div class="project-icon-frame">
-                        <img class="project-art-icon" src="_assets/images/os/icons/Icon_Figma_Project.png" alt="">
-                    </div>
-                    <h1 class="project-art-title">Maquette Figma</h1>
+                <header class="project-header project-banner-header">
+                    <h1 class="project-art-figma-title">Maquette Figma</h1>
                 </header>
                 <section class="project-copy">
-                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                    <p class="project-important-figma-note">Présentation :</p>
+                    <p class="project-detail-note">Dans le cadre d'un devoir D'UX/UI nous devions réaliser de façon individuelle une Maquette ainsi que son prototype dans Figma.
+                        Le prototype à pour but d'être une application qui permet au étudiant de trouver une sortie proche de chez eux et de la réserver </p>
+
+                    <p class="project-important-figma-note">Rôle :</p>
+                    <p class="project-detail-note">-> Création d'une arborescence ainsi que d'un wireframe réfléchis</p>
+                    <p class="project-detail-note">-> Développement de la maquette et du prototype</p>
+                    <p class="project-detail-note">-> Questionnement sur l'UX/UI afin de répondre a un parcours utilisateur</p>
                 </section>
                 <figure class="project-media project-media-video">
                     <iframe src="https://embed.figma.com/design/sw4l5fsevLj3vEWPRTd0Eb/Projet-Figma-Sorti-z?node-id=103-487&amp;embed-host=share" title="Maquette Figma interactive" loading="lazy" allowfullscreen></iframe>
-                    <figcaption><a href="https://www.figma.com/design/sw4l5fsevLj3vEWPRTd0Eb/Projet-Figma-Sorti-z?node-id=103-487" target="_blank" rel="noopener">Ouvrir dans Figma</a></figcaption>
                 </figure>
                 <section class="project-copy project-copy-secondary">
                     <h2>Informations</h2>
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
-                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Nombre d'heure</dt><dd>20h</dd></div>
                     </dl>
                 </section>
+                <div class="project-actions">
+                    <button class="open-gdd-button" type="button" data-window="figma-maquette">Ouvrir le prototype</button>
+                </div>
             </article>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window figma-window" id="figma-maquette" aria-labelledby="figma-maquette-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="figma-maquette-title">Figma - Maquette Sorti'z</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content">
+            <iframe data-src="https://embed.figma.com/proto/sw4l5fsevLj3vEWPRTd0Eb/Projet-Figma-Sorti-z?node-id=18-20&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=46%3A385&amp;embed-host=share" title="Prototype Figma interactif" allowfullscreen></iframe>
         </div>
         <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
     </section>

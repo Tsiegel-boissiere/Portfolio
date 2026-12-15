@@ -42,19 +42,32 @@ function openWindow(id) {
   if (!windowElement || !windowElement.matches('.window')) return;
 
   windowElement.classList.remove('minimized');
+  windowElement.classList.remove('closeAnim');
   windowElement.classList.add('open');
   focusWindow(windowElement);
   loadGame(windowElement);
 }
 
 function closeWindow(windowElement) {
-  windowElement.classList.remove('open');
+    if (windowElement.classList.contains('closeAnim')) return;   // déjà en train de se fermer
+  windowElement.classList.add('closeAnim');
+  windowElement.addEventListener('animationend', () => {
+    windowElement.classList.remove('open', 'closeAnim');      // fin de l'animation : on cache vraiment
+  }, { once: true });
   unloadGame(windowElement);
 
   // la fenêtre qui était juste en dessous redevient la fenêtre active
   windowStack = windowStack.filter((item) => item !== windowElement);
   const topWindow = windowStack[windowStack.length - 1];
   if (topWindow) focusWindow(topWindow);
+}
+
+function closeProject(id) {
+  document.querySelectorAll('.project-detail-window.open, .gdd-window.open, .game-window.open, .figma-window.open')
+    .forEach((item) => {
+      if (item.id !== id) closeWindow(item);
+    });
+  openWindow(id);
 }
 
 // Jeux intégrés : le jeu ne se charge qu'à l'ouverture de sa fenêtre (data-src -> src)
@@ -131,20 +144,17 @@ menus.forEach((menu) => {
 document.addEventListener('click', closeAllMenus);
 
 const projectEntries = document.querySelectorAll('.project-entry');
-const projectStatus = document.querySelector('.project-status');
 
 projectEntries.forEach((entry) => {
   entry.addEventListener('click', () => {
     projectEntries.forEach((item) => item.classList.remove('selected'));
     entry.classList.add('selected');
-    const projectName = entry.querySelector('.project-name > span').textContent.trim();
-    projectStatus.textContent = `${projectName} — double-cliquez pour ouvrir la fiche`;
-    if (isTouch()) openWindow(entry.dataset.window);   // au doigt : un seul appui suffit
+    if (isTouch()) closeProject(entry.dataset.window);
   });
 
-  entry.addEventListener('dblclick', () => openWindow(entry.dataset.window));
+  entry.addEventListener('dblclick', () => closeProject(entry.dataset.window));
   entry.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') openWindow(entry.dataset.window);
+    if (event.key === 'Enter') closeProject(entry.dataset.window);
   });
 });
 
@@ -196,7 +206,13 @@ windows.forEach((windowElement) => {
     titlebar.addEventListener('pointermove', onMove);
     titlebar.addEventListener('pointerup', stopDragging);
     titlebar.addEventListener('pointercancel', stopDragging);
+
+    
   });
+
+  
+
+  
 
   const resizeHandle = windowElement.querySelector('.resize-handle');
   if (resizeHandle) {

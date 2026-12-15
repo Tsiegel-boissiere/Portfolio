@@ -8,6 +8,11 @@
   --frame-bottom: 16px;
 }
 
+@font-face {
+  font-family: PanasChill;
+  src: url("../_assets/images/os/font/panaschill/PanasChill.ttf") format("truetype");
+}
+
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
@@ -18,6 +23,7 @@ body {
   font-family: monospace;
 }
 
+
 .os {
   height: 100%;
   display: grid;
@@ -25,6 +31,27 @@ body {
   overflow: hidden;
   border-radius: 8px;
 }
+
+
+.window-content::-webkit-scrollbar {
+  width: 18px;
+  margin-bottom: 20px;
+  background: #cecccc ;
+}
+
+::-webkit-scrollbar-track {
+  background: #cecccc;
+  margin-bottom: 19px;
+
+}
+
+::-webkit-scrollbar-thumb {
+  background: #616161;
+  border: 6px solid #cecccc;
+  border-radius: 8px;
+
+}
+
 
 .bar-menu {
   display: flex;
@@ -172,6 +199,22 @@ body {
 .window.open {
   display: grid;
   grid-template-rows: var(--titlebar-height) 1fr;
+}
+
+.window.closeAnim {
+  animation: closeAnim 150ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes closeAnim {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window.closeAnim { animation-duration: 1ms; }
 }
 
 /* --- Barre de titre --- */
@@ -339,13 +382,14 @@ body {
 #projets .window-content,
 .project-detail-window .window-content { padding: 0; }
 
+/* Colone des projects grise*/
 .project-browser {
   height: 100%;
   display: grid;
-  grid-template-rows: 34px 27px 1fr 25px;
+  grid-template-rows: 34px 27px 1fr;
   overflow: hidden;
   background: #f2f2f2;
-  font: 12px Arial, sans-serif;
+  font: 12px PanasChill, monospace;
 }
 
 .project-toolbar {
@@ -395,6 +439,7 @@ body {
   background: #fafafa;
 }
 
+ /* Bordure grise à virer :x */
 .project-entry {
   width: 100%;
   min-height: 40px;
@@ -438,7 +483,8 @@ body {
   display: grid;
   gap: 24px;
   padding: 22px 28px 28px;
-  font: 14px Arial, sans-serif;
+  font: 14px PanasChill, monospace;
+  
 }
 
 .project-header {
@@ -449,28 +495,112 @@ body {
 }
 
 .project-banner-header {
-  grid-template-columns: 96px minmax(0, 1fr);
+  display: flex;
+  align-items: center;
   min-height: 0;
+  box-shadow: 0 0 5px 2px #fff;
+  max-width: 900px;
+  min-width: 400px;
+  margin-inline: auto;
 }
 
 .project-banner {
-  display: block;
+  display: flex;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.project-icon-frame,
-.project-art-title {
-  display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
+  max-width: 900px;
+  min-width: 400px;
+  margin-inline: auto;
+}
+
+.project-icon-frame{
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #cecccc;
+}
+
+
+#project-detail-deicide .window-content {
+  background: black;
 }
 
 #project-detail-deicide .project-icon-frame {
   background: transparent;
+}
+
+.project-art-figma-title {
+  margin: 0;
+  padding: 12px;
+  color: #ff3737;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 400;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.project-important-figma-note {
+ color: #23cc71;
+}
+
+#project-detail-maquette-figma .window-content {
+  background:#faf7ff;
+}
+
+
+#project-detail-maquette-figma .project-detail > * {
+  width: 100%;
+  max-width: 900px;
+  min-width: 400px;
+  margin-inline: auto;
+
+}
+
+
+#project-detail-maquette-figma .project-detail-note,
+#project-detail-maquette-figma .project-metadata dt,
+#project-detail-maquette-figma .project-metadata dd {
+  color: black;
+}
+
+/* Maquette Figma : palette des titres (inspirée des couleurs de Figma)
+   rouge #ff3737 = grand titre (.project-art-figma-title) / vert #23cc71 = « Rôle : » (.project-important-figma-note) */
+#project-detail-maquette-figma .project-important-figma-note:first-child {
+  color: #00b7fe;                                 /* bleu : « Présentation : » (le 1er intertitre) */
+}
+
+#project-detail-maquette-figma .project-copy-secondary h2 {
+  color: #9720f1;                                 /* violet : « Informations » */
+}
+
+#project-detail-maquette-figma .open-gdd-button {
+  color: #ff6a2f;                                 /* orange : texte du bouton « Ouvrir dans Figma » */
+}
+
+#project-detail-maquette-figma .open-gdd-button:hover {
+  color: white;                                   /* au survol : texte blanc sur le bleu, comme les autres boutons */
+}
+
+
+#project-detail-maquette-figma .project-art-figma-title {
+  flex: 1;
+  min-height: 120px;
+}
+
+
+#project-detail-maquette-figma .project-important-figma-note:not(:first-child) {
+  margin-top: 16px;
+
+}
+
+/* Maquette Figma : pas de lueur blanche autour du titre et de la maquette (elle reste sur Deicide) */
+#project-detail-maquette-figma .project-banner-header,
+#project-detail-maquette-figma .project-media-video {
+  box-shadow: none;
 }
 
 .project-art-icon {
@@ -490,27 +620,27 @@ body {
   overflow-wrap: anywhere;
 }
 
-.project-copy {
-  border-top: 2px solid #111;
-  border-bottom: 2px solid #111;
-  padding: 14px 8px;
-}
 
 .open-gdd-button {
   justify-self: center;
-  padding: 6px 12px;
+  padding: 10px 20px;
   border: 1px solid #222;
   background: var(--menu-color);
   box-shadow: inset 1px 1px #fff, inset -1px -1px #999;
   color: #111;
   font: inherit;
+  font-size: 14px;
   cursor: pointer;
+  font-weight: bold;
 }
 
 .open-gdd-button:hover {
   background: var(--highlight);
   color: white;
 }
+
+/* Un lien qui a l'apparence de ces boutons (ex. « Ouvrir dans Figma ») : pas de soulignement */
+a.open-gdd-button { text-decoration: none; }
 
 .gdd-window {
   --gdd-width: min(850px, calc(100vw - 40px));
@@ -522,18 +652,35 @@ body {
 
 .gdd-window .gdd-content {
   padding: 0;
-  background: #fff;
+  background: black;
 }
 
 .gdd-document {
   display: block;
   width: 100%;
   height: auto;
+  margin-inline: auto;
+  max-width: 800px;
 }
 
 .project-detail-note {
   margin: 0;
   line-height: 1.6;
+  color: #fff;
+  font-size: 16px;
+  max-width: 900px;
+  min-width: 400px;
+  margin-inline: auto;
+}
+
+.project-important-note {
+  color: #3e1961;
+  font-size: 18px;
+  margin: 0 0;
+  line-height: 1.6;
+  max-width: 900px;
+  min-width: 400px;
+  margin-inline: auto;
 }
 
 .project-media {
@@ -555,7 +702,7 @@ body {
 
 .project-copy-secondary h2 {
   margin: 0 0 12px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 400;
   text-align: center;
 }
@@ -567,27 +714,49 @@ body {
   gap: 10px 36px;
   margin: 0;
   padding: 8px;
+  color: #fff;
 }
 
 .project-metadata dt {
   margin-bottom: 4px;
-  color: #666;
-  font-size: 12px;
+  color: white;
+  font-size: 16px;
 }
 
-.project-metadata dd { margin: 0; font-weight: bold; }
+.project-metadata dd { margin: 0; font-size: 16px; text-align: center; color: #fff; }
 
 /* --- Deicide : démo vidéo, boutons et fenêtre de jeu --- */
 .project-media-video {
   min-height: 0;
+  max-width: 900px;
+  min-width: 400px;
   padding: 0;
   gap: 8px;
   background: transparent;
   font-size: 13px;
   color: #555;
+    box-shadow: 0 0 5px 2px #fff;
+    margin-inline: auto;
 }
 
-.project-media-video video,
+.project-Deicide{
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  font-size: 13px;
+  color: #555;
+}
+
+.project-media-video video{
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
 .project-media-video iframe {
   display: block;
   border: 0;
@@ -642,6 +811,27 @@ body {
 
 .game-hint { margin-left: auto; color: #666; }
 
+/* --- Fenêtre Figma : la maquette interactive dans le site, comme la fenêtre du jeu --- */
+.figma-window {
+  --figma-width: min(1100px, calc(100vw - 40px));
+  --left: calc((100vw - var(--figma-width)) / 2);   /* centrée, sans dépasser de l'écran */
+  --top: 45px;
+  width: var(--figma-width);
+  height: min(720px, calc(100dvh - 70px));
+}
+
+.figma-window .window-content {
+  padding: 0;
+  overflow: hidden;            /* c'est Figma qui gère le défilement et le zoom */
+}
+
+.figma-window iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 @media (max-width: 600px) {
   :root {
     --frame-top: 6px;
@@ -668,7 +858,8 @@ body {
   }
 
   .gdd-window,
-  .game-window {
+  .game-window,
+  .figma-window {
     --left: 12px;
     --top: 48px;
     width: calc(100vw - 24px);
