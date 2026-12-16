@@ -282,7 +282,7 @@ body {
   width: 10px; height: 10px;
   border: 1px solid black;
 }
-.minimize-button::after {             /* un trait horizontal */
+.minimize-button::after {           
   content: "";
   position: absolute;
   left: 2px; right: 2px; top: 14px; 
@@ -304,9 +304,6 @@ body {
   background: rgb(243, 59, 59);
 }
 
-
-
-/* --- Contenu --- */
 .window-content {
   min-height: 0;
   margin: 0 6px 6px;
@@ -317,22 +314,20 @@ body {
 }
 .document { padding: 1rem 1.5rem; }
 
-/* --- États ---
-   !important : ces classes doivent l'emporter sur la position et la taille
-   que le JS écrit directement sur la fenêtre (déplacement, redimensionnement). */
-.window.minimized { height: auto !important; }   /* seulement la barre de titre */
+
+.window.minimized { height: auto !important; }  
 .window.minimized .window-content { display: none; }
 
-.window.maximized {                               /* remplit exactement le bureau, cadre compris */
+.window.maximized {
   top: calc(var(--frame-top) + var(--menu-height)) !important;
   right: var(--frame-side) !important;
   bottom: var(--frame-bottom) !important;
   left: var(--frame-side) !important;
   width: auto !important;
   height: auto !important;
-  border-radius: 0 0 8px 8px;                     /* suit les coins arrondis du bureau */
+  border-radius: 0 0 8px 8px;                  
 }
-/* Bouton resize qu'il faut retravailler */
+
 
 .resize-handle {
   position: absolute;
@@ -354,7 +349,7 @@ body {
 .window.maximized .resize-handle,
 .window.minimized .resize-handle { display: none; }
 
-/* Permet de griser les éléments d'une fenêtre pas sélécitonnée*/ 
+
 
 .window.unfocused .window-title { color: #777;}
 
@@ -382,7 +377,6 @@ body {
 #projets .window-content,
 .project-detail-window .window-content { padding: 0; }
 
-/* Colone des projects grise*/
 .project-browser {
   height: 100%;
   display: grid;
@@ -439,7 +433,7 @@ body {
   background: #fafafa;
 }
 
- /* Bordure grise à virer :x */
+
 .project-entry {
   width: 100%;
   min-height: 40px;
@@ -552,7 +546,10 @@ body {
 }
 
 
-#project-detail-maquette-figma .project-detail > * {
+#project-detail-maquette-figma .project-detail > *,
+#project-detail-cinema .project-detail > *,
+#project-detail-conference-the-longing .project-detail > *,
+#project-detail-thomas-os .project-detail > * {
   width: 100%;
   max-width: 900px;
   min-width: 400px;
@@ -563,43 +560,67 @@ body {
 
 #project-detail-maquette-figma .project-detail-note,
 #project-detail-maquette-figma .project-metadata dt,
-#project-detail-maquette-figma .project-metadata dd {
+#project-detail-maquette-figma .project-metadata dd,
+#project-detail-cinema .project-detail-note,
+#project-detail-cinema .project-metadata dt,
+#project-detail-cinema .project-metadata dd,
+#project-detail-conference-the-longing .project-detail-note,
+#project-detail-conference-the-longing .project-metadata dt,
+#project-detail-conference-the-longing .project-metadata dd,
+#project-detail-thomas-os .project-detail-note,
+#project-detail-thomas-os .project-metadata dt,
+#project-detail-thomas-os .project-metadata dd {
   color: black;
 }
 
-/* Maquette Figma : palette des titres (inspirée des couleurs de Figma)
-   rouge #ff3737 = grand titre (.project-art-figma-title) / vert #23cc71 = « Rôle : » (.project-important-figma-note) */
 #project-detail-maquette-figma .project-important-figma-note:first-child {
-  color: #00b7fe;                                 /* bleu : « Présentation : » (le 1er intertitre) */
+  color: #00b7fe;
 }
 
 #project-detail-maquette-figma .project-copy-secondary h2 {
-  color: #9720f1;                                 /* violet : « Informations » */
+  color: #9720f1;                                
 }
 
 #project-detail-maquette-figma .open-gdd-button {
-  color: #ff6a2f;                                 /* orange : texte du bouton « Ouvrir dans Figma » */
+  color: #ff6a2f;                                
 }
 
 #project-detail-maquette-figma .open-gdd-button:hover {
-  color: white;                                   /* au survol : texte blanc sur le bleu, comme les autres boutons */
+  color: white;                                   
 }
 
 
-#project-detail-maquette-figma .project-art-figma-title {
+#project-detail-maquette-figma .project-art-figma-title,
+#project-detail-cinema .project-art-title,
+#project-detail-conference-the-longing .project-art-title,
+#project-detail-thomas-os .project-art-title {
   flex: 1;
   min-height: 120px;
 }
 
+#project-detail-cinema .project-important-note,
+#project-detail-conference-the-longing .project-important-note,
+#project-detail-thomas-os .project-important-note {
+  margin: 14px auto;
+  font-size: 14px;
+  line-height: normal;
+}
 
-#project-detail-maquette-figma .project-important-figma-note:not(:first-child) {
+#project-detail-maquette-figma .project-important-figma-note:not(:first-child),
+#project-detail-cinema .project-important-note:not(:first-child),
+#project-detail-conference-the-longing .project-important-note:not(:first-child),
+#project-detail-thomas-os .project-important-note:not(:first-child) {
   margin-top: 16px;
 
 }
 
-/* Maquette Figma : pas de lueur blanche autour du titre et de la maquette (elle reste sur Deicide) */
+
 #project-detail-maquette-figma .project-banner-header,
-#project-detail-maquette-figma .project-media-video {
+#project-detail-maquette-figma .project-media-video,
+#project-detail-cinema .project-banner-header,
+#project-detail-cinema .project-media-video,
+#project-detail-conference-the-longing .project-banner-header,
+#project-detail-thomas-os .project-banner-header {
   box-shadow: none;
 }
 
@@ -639,7 +660,7 @@ body {
   color: white;
 }
 
-/* Un lien qui a l'apparence de ces boutons (ex. « Ouvrir dans Figma ») : pas de soulignement */
+
 a.open-gdd-button { text-decoration: none; }
 
 .gdd-window {
@@ -811,10 +832,10 @@ a.open-gdd-button { text-decoration: none; }
 
 .game-hint { margin-left: auto; color: #666; }
 
-/* --- Fenêtre Figma : la maquette interactive dans le site, comme la fenêtre du jeu --- */
+
 .figma-window {
   --figma-width: min(1100px, calc(100vw - 40px));
-  --left: calc((100vw - var(--figma-width)) / 2);   /* centrée, sans dépasser de l'écran */
+  --left: calc((100vw - var(--figma-width)) / 2);
   --top: 45px;
   width: var(--figma-width);
   height: min(720px, calc(100dvh - 70px));
@@ -822,7 +843,7 @@ a.open-gdd-button { text-decoration: none; }
 
 .figma-window .window-content {
   padding: 0;
-  overflow: hidden;            /* c'est Figma qui gère le défilement et le zoom */
+  overflow: hidden;
 }
 
 .figma-window iframe {
@@ -831,6 +852,22 @@ a.open-gdd-button { text-decoration: none; }
   height: 100%;
   border: 0;
 }
+
+.project-important-cinema-note {
+  margin: 14px 0;
+  color: #cc7d23;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.project-cinema-title {
+  margin: 0;
+  padding: 12px;
+  color: #ff8800;
+  flex: 1;
+  min-height: 120px;
+  text-align: center;
+}
+
 
 @media (max-width: 600px) {
   :root {

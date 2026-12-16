@@ -39,7 +39,7 @@
             </div>
 
             <div class="menu">
-                <button class="button-menu">Édition</button>
+                <button class="button-menu">Edition</button>
                 <div class="dropdown-menu">
                     <div class="dropdown-section">
                         <div class="menu-option unavailable">annuler</div>
@@ -79,7 +79,7 @@
         <div class="item-section">
         <button class="item" data-window="about">
           <img class="item-icon" src="_assets/images/os/icons/text_file.png" alt="">
-          <span class="item-label">À propos</span>
+          <span class="item-label">A propos</span>
         </button>
 
 
@@ -99,13 +99,13 @@
     <section class="window" id="about" aria-labelledby="about-title">
         <div class="titlebar">
             <button class="window-button close-button" aria-label="Fermer"></button>
-            <span class="window-title" id="about-title">À propos</span>
+            <span class="window-title" id="about-title">A propos</span>
             <button class="window-button maximize-button" aria-label="Agrandir"></button>
             <button class="window-button minimize-button" aria-label="Réduire"></button>
         </div>
         <div class="window-content">
             <div class="document">
-                <h1>À propos</h1>
+                <h1>A propos</h1>
                     <img src="_assets\images\os\photo\photo\Me2.J" alt="Ma photo" style="max-width: 100%; height: auto;">
                 </a>
                 <p>Votre texte ici.</p>
@@ -132,7 +132,7 @@
                 <div class="project-list-header" aria-hidden="true">
                     <span>Nom</span>
                     <span>Année</span>
-                    <span>Équipe</span>
+                    <span>Equipe</span>
                 </div>
                 <div class="project-list">
                     <button class="project-entry" type="button" data-project="deicide" data-window="project-detail-deicide">
@@ -145,7 +145,7 @@
                         <span class="project-year">2026</span>
                         <span class="project-team">BUT MMI</span>
                     </button>
-                    <button class="project-entry" type="button" data-project="karst" data-window="project-detail-karst">
+                    <button class="project-entry" type="button" data-project="cinema" data-window="project-detail-cinema">
                         <span class="project-name"><img src="_assets/images/os/icons/movie.png" alt=""><span>Cinéma</span></span>
                         <span class="project-year">2026</span>
                         <span class="project-team">BUT MMI</span>
@@ -298,35 +298,50 @@
         <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
     </section>
 
-    <section class="window project-detail-window" id="project-detail-karst" aria-labelledby="project-detail-karst-title">
+    <section class="window project-detail-window" id="project-detail-cinema" aria-labelledby="project-detail-cinema-title">
         <div class="titlebar">
             <button class="window-button close-button" aria-label="Fermer"></button>
-            <span class="window-title" id="project-detail-karst-title">Karst</span>
+            <span class="window-title" id="project-detail-cinema-title">Karst</span>
             <button class="window-button maximize-button" aria-label="Agrandir"></button>
             <button class="window-button minimize-button" aria-label="Réduire"></button>
         </div>
         <div class="window-content">
             <article class="project-detail">
-                <header class="project-header">
-                    <div class="project-icon-frame">
-                        <img class="project-art-icon" src="_assets/images/os/icons/movie.png" alt="">
-                    </div>
-                    <h1 class="project-art-title">Karst</h1>
+                <header class="project-header project-banner-header">
+                    <h1 class="project-cinema-title">le vice</h1>
                 </header>
                 <section class="project-copy">
-                    <p class="project-detail-note">Fiche de présentation du projet.</p>
+                    <p class="project-important-cinema-note">Présentation : </p>
+                    <p class="project-detail-note">Le vice est un court métrage réalisé dans le cadre du BUT MMI en groupe de 5 sur 5 jours qui avait pour but de faire la promotion d'un produit de façon détourné</p>
+
+                    <p class="project-important-cinema-note">Synopsis :</p>
+                    <p class="project-detail-note">Paco Giovannetti, Patron d'entreprise, a fait appel au service d'une mystérieuse Alicia Morel afin de récupérer un bien familiale qui lui avait été volé</p>
+                    <p class="project-detail-note">Ils décident alors de conclure cette échange mais Paco avait en réalité pour but de la trahir heureusement Alicia à plus d'un tout dans son sac et compte bien repartir avec son Argent.</p>
+
+                    <p class="project-important-cinema-note">Contexte : </p>
+                    <p class="project-detail-note">Je suis passionné de cinéma et j'ai de nombreuses expérience dans ce domaine notamment de façon professionnelle avec la figuration je suis à l'aise que ce soit devant ou derrière la caméra, alors n'hésitez pas à faire appelle à moi si besoin, si vous êtes curieux de voir mon projet le plus aboutit je vous renvoie vers mon film de BAC juste <a href="https://www.youtube.com/watch?v=rbHQxh3ATJ0" target="_blank" style="text-decoration: none;">ici</a></p>
+
+                    <p class="project-important-cinema-note">Rôle :</p>
+
+                    <p class="project-detail-note">-> Réalisation et écriture du scénario</p>
+                    <p class="project-detail-note">-> Acteurs et écriture des dialogues</p>
+                    <p class="project-detail-note">-> Montage du court-métrage</p>
+                    
                 </section>
                 <figure class="project-media project-media-video">
                     <iframe src="https://www.youtube-nocookie.com/embed/IH5PeVFpBm4" title="Court-métrage sur YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <figcaption><a href="https://www.youtube.com/watch?v=IH5PeVFpBm4" target="_blank" rel="noopener">Voir sur YouTube</a></figcaption>
                 </figure>
                 <section class="project-copy project-copy-secondary">
-                    <h2>Informations</h2>
+                    <h2 class="project-cinema-note">Informations</h2>
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
-                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Nombre d'heure</dt><dd>40h</dd></div>
                     </dl>
                 </section>
+                <div class="project-actions">
+                    <a class="open-gdd-button" href="https://www.youtube.com/watch?v=IH5PeVFpBm4" target="_blank" rel="noopener">Voir sur YouTube</a>
+                </div>
             </article>
         </div>
         <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
@@ -341,14 +356,15 @@
         </div>
         <div class="window-content">
             <article class="project-detail">
-                <header class="project-header">
-                    <div class="project-icon-frame">
-                        <img class="project-art-icon" src="_assets/images/os/icons/Icon_The_Longing_Project.png" alt="">
-                    </div>
+                <header class="project-header project-banner-header">
                     <h1 class="project-art-title">Conférence The Longing</h1>
                 </header>
                 <section class="project-copy">
-                    <p class="project-detail-note">Réalisation d’une <strong>conférence</strong> autour du <strong>jeu vidéo The Longing</strong>, questionnant la <strong>place du joueur</strong>, la <strong>notion de jeu</strong> ainsi que son <strong>rapport au temps</strong>. Ce <strong>projet personnel</strong> comprenait <strong>l’écriture</strong>, la création du <strong>support visuel</strong> ainsi que la <strong>mise en voix</strong> et la <strong>présentation de la conférence</strong>.</p>
+                    <p class="project-important-note">Présentation :</p>
+                    <p class="project-detail-note">Réalisation d'une <strong>conférence</strong> autour du <strong>jeu vidéo The Longing</strong>, questionnant la <strong>place du joueur</strong>, la <strong>notion de jeu</strong> ainsi que son <strong>rapport au temps</strong>. Ce <strong>projet personnel</strong> comprenait <strong>l'écriture</strong>, la création du <strong>support visuel</strong> ainsi que la <strong>mise en voix</strong> et la <strong>présentation de la conférence</strong>.</p>
+
+                    <p class="project-important-note">Rôle :</p>
+                    <p class="project-detail-note">-> A compléter</p>
                 </section>
                 <figure class="project-media">
                     <figcaption>Image ou vidéo du projet</figcaption>
@@ -357,7 +373,8 @@
                     <h2>Informations</h2>
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
-                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Nombre d'heure</dt><dd>XXh</dd></div>
                     </dl>
                 </section>
             </article>
@@ -374,14 +391,15 @@
         </div>
         <div class="window-content">
             <article class="project-detail">
-                <header class="project-header">
-                    <div class="project-icon-frame">
-                        <img class="project-art-icon" src="_assets/images/os/icons/workspace.png" alt="">
-                    </div>
+                <header class="project-header project-banner-header">
                     <h1 class="project-art-title">Thomas_OS</h1>
                 </header>
                 <section class="project-copy">
+                    <p class="project-important-note">Présentation :</p>
                     <p class="project-detail-note">Fiche de présentation du projet.</p>
+
+                    <p class="project-important-note">Rôle :</p>
+                    <p class="project-detail-note">-> A compléter</p>
                 </section>
                 <figure class="project-media">
                     <figcaption>Image ou vidéo du projet</figcaption>
@@ -390,7 +408,8 @@
                     <h2>Informations</h2>
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
-                        <div><dt>Équipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
+                        <div><dt>Nombre d'heure</dt><dd>XXh</dd></div>
                     </dl>
                 </section>
             </article>
