@@ -63,7 +63,7 @@ function closeWindow(windowElement) {
 }
 
 function closeProject(id) {
-  document.querySelectorAll('.project-detail-window.open, .gdd-window.open, .game-window.open, .figma-window.open')
+  document.querySelectorAll('.project-detail-window.open, .gdd-window.open, .game-window.open, .figma-window.open, .cinema-window.open')
     .forEach((item) => {
       if (item.id !== id) closeWindow(item);
     });

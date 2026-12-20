@@ -1,6 +1,6 @@
 :root {
   --menu-height: 40px;
-  --desktop-color: #c6bbfa;;
+  --desktop-color: #c6bbfa;
   --menu-color: #dbdbdb;
   --highlight: #3038d6;
   --frame-top: 8px;
@@ -17,7 +17,7 @@
 html, body { margin: 0; height: 100%; }
 body {
   padding: var(--frame-top) var(--frame-side) var(--frame-bottom);
-  overflow: hidden;                   /* le système occupe tout l'écran : la page ne défile jamais */
+  overflow: hidden;               
   background: #222222;
   color: black;
   font-family: monospace;
@@ -178,7 +178,7 @@ body {
   pointer-events: none;
 }
 
-/* --- Fenêtres --- */
+
 .window {
   --titlebar-height: var(--menu-height);
   display: none;
@@ -219,7 +219,7 @@ body {
 
 /* --- Barre de titre --- */
 .titlebar {
-  position: relative;                 /* repère pour les boutons et les rayures */
+  position: relative;             
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,11 +241,11 @@ body {
 }
 
 .window-title {
-  position: relative;                 /* passe au-dessus des rayures */
+  position: relative;             
   flex: 1;
   max-width: 50%;
   padding: 0 0.75rem;
-  background: var(--menu-color);                /* masque les rayures derrière le texte */
+  background: var(--menu-color);          
   font-size: 0.8rem;
   font-weight: bold;
   text-align: center;
@@ -383,7 +383,7 @@ body {
   grid-template-rows: 34px 27px 1fr;
   overflow: hidden;
   background: #f2f2f2;
-  font: 12px PanasChill, monospace;
+  font: 16px PanasChill, monospace;
 }
 
 .project-toolbar {
@@ -477,7 +477,7 @@ body {
   display: grid;
   gap: 24px;
   padding: 22px 28px 28px;
-  font: 14px PanasChill, monospace;
+  font: 16px PanasChill, monospace;
   
 }
 
@@ -531,14 +531,17 @@ body {
   margin: 0;
   padding: 12px;
   color: #ff3737;
-  font-size: clamp(22px, 4vw, 36px);
+  font-size: 32px;
   font-weight: 400;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .project-important-figma-note {
+ margin: 14px 0;
  color: #23cc71;
+ font-size: 24px;
+ line-height: 1.6;
 }
 
 #project-detail-maquette-figma .window-content {
@@ -563,14 +566,12 @@ body {
 #project-detail-maquette-figma .project-metadata dd,
 #project-detail-cinema .project-detail-note,
 #project-detail-cinema .project-metadata dt,
-#project-detail-cinema .project-metadata dd,
-#project-detail-conference-the-longing .project-detail-note,
-#project-detail-conference-the-longing .project-metadata dt,
-#project-detail-conference-the-longing .project-metadata dd,
-#project-detail-thomas-os .project-detail-note,
-#project-detail-thomas-os .project-metadata dt,
-#project-detail-thomas-os .project-metadata dd {
+#project-detail-cinema .project-metadata dd {
   color: black;
+}
+
+.project-detail-note a {
+  color: inherit;
 }
 
 #project-detail-maquette-figma .project-important-figma-note:first-child {
@@ -602,8 +603,8 @@ body {
 #project-detail-conference-the-longing .project-important-note,
 #project-detail-thomas-os .project-important-note {
   margin: 14px auto;
-  font-size: 14px;
-  line-height: normal;
+  font-size: 24px;
+  line-height: 1.6;
 }
 
 #project-detail-maquette-figma .project-important-figma-note:not(:first-child),
@@ -624,6 +625,8 @@ body {
   box-shadow: none;
 }
 
+
+
 .project-art-icon {
   width: 64px;
   height: 64px;
@@ -635,7 +638,7 @@ body {
   margin: 0;
   padding: 12px;
   color: #111;
-  font-size: clamp(22px, 4vw, 36px);
+  font-size: 32px;
   font-weight: 400;
   text-align: center;
   overflow-wrap: anywhere;
@@ -650,7 +653,7 @@ body {
   box-shadow: inset 1px 1px #fff, inset -1px -1px #999;
   color: #111;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   font-weight: bold;
 }
@@ -696,7 +699,7 @@ a.open-gdd-button { text-decoration: none; }
 
 .project-important-note {
   color: #3e1961;
-  font-size: 18px;
+  font-size: 24px;
   margin: 0 0;
   line-height: 1.6;
   max-width: 900px;
@@ -713,7 +716,7 @@ a.open-gdd-button { text-decoration: none; }
   background: #d9d9d9;
   color: #111;
   text-align: center;
-  font-size: clamp(20px, 3vw, 30px);
+  font-size: 24px;
 }
 
 .project-media figcaption {
@@ -723,7 +726,7 @@ a.open-gdd-button { text-decoration: none; }
 
 .project-copy-secondary h2 {
   margin: 0 0 12px;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 400;
   text-align: center;
 }
@@ -746,7 +749,7 @@ a.open-gdd-button { text-decoration: none; }
 
 .project-metadata dd { margin: 0; font-size: 16px; text-align: center; color: #fff; }
 
-/* --- Deicide : démo vidéo, boutons et fenêtre de jeu --- */
+
 .project-media-video {
   min-height: 0;
   max-width: 900px;
@@ -754,7 +757,7 @@ a.open-gdd-button { text-decoration: none; }
   padding: 0;
   gap: 8px;
   background: transparent;
-  font-size: 13px;
+  font-size: 16px;
   color: #555;
     box-shadow: 0 0 5px 2px #fff;
     margin-inline: auto;
@@ -767,7 +770,7 @@ a.open-gdd-button { text-decoration: none; }
   gap: 8px;
   padding: 0;
   background: transparent;
-  font-size: 13px;
+  font-size: 16px;
   color: #555;
 }
 
@@ -797,7 +800,7 @@ a.open-gdd-button { text-decoration: none; }
 
 .game-window {
   --game-width: min(960px, calc(100vw - 40px));
-  --left: calc((100vw - var(--game-width)) / 2);   /* centrée, sans dépasser de l'écran */
+  --left: calc((100vw - var(--game-width)) / 2); 
   --top: 45px;
   width: var(--game-width);
   height: min(620px, calc(100dvh - 70px));
@@ -841,12 +844,14 @@ a.open-gdd-button { text-decoration: none; }
   height: min(720px, calc(100dvh - 70px));
 }
 
-.figma-window .window-content {
+.figma-window .window-content,
+.cinema-window .window-content {
   padding: 0;
   overflow: hidden;
 }
 
-.figma-window iframe {
+.figma-window iframe,
+.cinema-window iframe {
   display: block;
   width: 100%;
   height: 100%;
@@ -856,7 +861,7 @@ a.open-gdd-button { text-decoration: none; }
 .project-important-cinema-note {
   margin: 14px 0;
   color: #cc7d23;
-  font-size: 18px;
+  font-size: 24px;
   line-height: 1.6;
 }
 .project-cinema-title {
@@ -866,7 +871,67 @@ a.open-gdd-button { text-decoration: none; }
   flex: 1;
   min-height: 120px;
   text-align: center;
+  font-size: 32px;
 }
+
+.project-copy-secondary-cinema {
+  color: #ff8800;
+  text-align: center;
+  font-size: 16px;
+}
+
+.cinema-window {
+--left: 12px;
+    --top: 48px;
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 72px);
+    min-width: 400px;
+    min-height: 300px;
+}
+
+.project-detail-the-longing-note {
+  color : white
+}
+
+.project-copy.project-copy-secondary.the-longing{
+    color : #693f2b;
+}
+
+.project-important-the-longing-note {
+  color : #693f2b;
+  font-size: 20px;
+}
+
+.window-content.the-longing {
+  background-color: black;
+  color: white;
+}
+
+
+#project-detail-thomas-os .window-content {
+  background: white;
+}
+
+#project-detail-thomas-os .project-art-title {
+  color: #9720f1;
+}
+
+#project-detail-thomas-os .project-important-note,
+#project-detail-thomas-os .project-copy-secondary h2 {
+  color: var(--highlight);
+}
+
+#project-detail-thomas-os .project-detail-note,
+#project-detail-thomas-os .project-metadata dt,
+#project-detail-thomas-os .project-metadata dd {
+  color: black;
+}
+
+#project-detail-thomas-os .project-media {
+  background: var(--desktop-color);
+  color: #3038d6;
+}
+
 
 
 @media (max-width: 600px) {
