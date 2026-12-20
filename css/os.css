@@ -10,13 +10,13 @@
 
 @font-face {
   font-family: PanasChill;
-  src: url("../_assets/images/os/font/panaschill/PanasChill.ttf") format("truetype");
+  src: url("../assets/images/os/font/panaschill/PanasChill.ttf") format("truetype");
   font-weight: 400 700;
 }
 
 @font-face {
   font-family: "Chivo Mono";
-  src: url("../_assets/images/os/font/chivomono/ChivoMono.woff2") format("woff2");
+  src: url("../assets/images/os/font/chivomono/ChivoMono.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -147,7 +147,7 @@ body {
 .item-selected[data-window="projets"] { --img-filter: none; }
 .item-selected[data-window="projets"] .item-icon,
 body:has(#projets.open) .item[data-window="projets"] .item-icon {
-  content: url("../_assets/images/os/icons/dossier_ouvert.png");
+  content: url("../assets/images/os/icons/dossier_ouvert.png");
 }
 
 .item-label {
