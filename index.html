@@ -4,25 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thom_OS</title>
+    <link rel="icon" type="image/png" href="_assets/images/os/icons/OS_icon_16.png">
     <link rel="stylesheet" href="_css/os.css">
 </head>
 <body>
     <div class="os">
         <header class="bar-menu">
-            <div class="menu">
-                <button class="button-menu">logo</button>
-                <div class="dropdown-menu">
-                    <div class="dropdown-section">
-                        <div class="menu-option unavailable">annuler</div>
-                        <div class="menu-option unavailable">rétablir</div>
-                    </div>
-                    <div class="dropdown-section">
-                        <div class="menu-option unavailable">couper</div>
-                        <div class="menu-option unavailable">copier</div>
-                        <div class="menu-option unavailable">coller</div>
-                    </div>
-                </div>
-            </div>
+            <img src="_assets/images/os/icons/OS_icon_16.png" alt="Thom_OS">
 
             <div class="menu">
                 <button class="button-menu">Fichiers</button>
@@ -39,7 +27,7 @@
             </div>
 
             <div class="menu">
-                <button class="button-menu">Edition</button>
+                <button class="button-menu">Édition</button>
                 <div class="dropdown-menu">
                     <div class="dropdown-section">
                         <div class="menu-option unavailable">annuler</div>
@@ -54,16 +42,27 @@
             </div>
 
             <div class="menu">
-                <button class="button-menu">vue</button>
+                <button class="button-menu">Apparence</button>
                 <div class="dropdown-menu">
                     <div class="dropdown-section">
-                        <div class="menu-option unavailable">annuler</div>
-                        <div class="menu-option unavailable">rétablir</div>
+                        <div class="menu-option">Fond d'écran ▸</div>
+                        <div class="dropdown-menu">
+                            <div class="menu-option checked" style="--desktop-color: #c6bbfa">Lavande</div>
+                            <div class="menu-option" style="--desktop-color: #ffb7de">Rose</div>
+                            <div class="menu-option" style="--desktop-color: #ffdddf">Rose pâle</div>
+                            <div class="menu-option" style="--desktop-color: #55d3f1">Ciel</div>
+                            <div class="menu-option" style="--desktop-color: #ffe84a">Jaune</div>
+                            <div class="menu-option" style="--desktop-color: #782081">Violet</div>
+                        </div>
+                        <div class="menu-option">Paramètre par défaut</div>
                     </div>
                     <div class="dropdown-section">
-                        <div class="menu-option unavailable">couper</div>
-                        <div class="menu-option unavailable">copier</div>
-                        <div class="menu-option unavailable">coller</div>
+                        <div class="menu-option unavailable">Thème</div>
+                        <div class="menu-option unavailable">Police du système</div>
+                        <div class="menu-option unavailable">Taille des icônes</div>
+                    </div>
+                    <div class="dropdown-section">
+                        <div class="menu-option unavailable">Curseur</div>
                     </div>
                 </div>
             </div>
@@ -78,19 +77,29 @@
 
         <div class="item-section">
         <button class="item" data-window="about">
-          <img class="item-icon" src="_assets/images/os/icons/text_file.png" alt="">
-          <span class="item-label">A propos</span>
+          <img class="item-icon" src="_assets/images/os/icons/news.png" alt="">
+          <span class="item-label">Présentation</span>
         </button>
 
 
+        <button class="item" data-window="cv">
+          <img class="item-icon" src="_assets/images/os/icons/CV_icon_2.png" alt="">
+          <span class="item-label">CV</span>
+        </button>
+
         <button class="item" data-window="projets">
-          <img class="item-icon" src="_assets/images/os/icons/workspace.png" alt="">
+          <img class="item-icon" src="_assets/images/os/icons/dossier_rose.png" alt="">
           <span class="item-label">Projets</span>
         </button>
 
         <a class="item" data-window="github" href="https://github.com/Tsiegel-boissiere" target="_blank" style="text-decoration: none;" rel="noopener noreferrer">
             <img class="item-icon" src="_assets/images/os/icons/github.png" alt="">
             <span class="item-label">GitHub</span>
+        </a>
+
+        <a class="item" href="https://www.linkedin.com/" target="_blank" style="text-decoration: none;" rel="noopener noreferrer">
+            <img class="item-icon" src="_assets/images/os/icons/linkedin_bleu.png" alt="">
+            <span class="item-label">LinkedIn</span>
         </a>
     </div>
     </main>
@@ -99,17 +108,44 @@
     <section class="window" id="about" aria-labelledby="about-title">
         <div class="titlebar">
             <button class="window-button close-button" aria-label="Fermer"></button>
-            <span class="window-title" id="about-title">A propos</span>
+            <span class="window-title" id="about-title">Présentation</span>
             <button class="window-button maximize-button" aria-label="Agrandir"></button>
             <button class="window-button minimize-button" aria-label="Réduire"></button>
         </div>
         <div class="window-content">
-            <div class="document">
-                <h1>A propos</h1>
-                    <img src="_assets/images/os/photo/Me2.jpg" alt="Ma photo" style="max-width: 100%; height: auto;">
-                </a>
-                <p>Votre texte ici.</p>
+            <div class="project-detail">
+                <header class="project-header">
+                    <img src="_assets/images/os/photo/Me2.jpg" alt="Ma photo" style="width: 250px; max-width: 400px; height: auto; margin-inline: auto; border: 5px solid #dbdbdb; outline: 1px solid black; box-shadow: 3px 2px 2px #782081;">
+                    <div>
+                        <h1 class="about-title-detail">Présentation</h1>
+                        <p class="about-detail">Je m'appelle Thomas, je suis en deuxième année de <strong>BUT MMI, parcours développement web</strong>, et je suis actuellement à la recherche d'un <strong>stage gratifié de 11 semaines</strong> entre avril et juin, autour de Béziers ou de Montpellier.</p>
+                    </div>
+                </header>
+                <p class="about-detail"><strong>Développement web, vidéo et communication</strong>, je suis polyvalent. Si mon profil vous intéresse, n'hésitez pas à regarder mes différents projets. Si vous souhaitez me contacter par mail, ce sera juste <a href="mailto:">ici</a>.</p>
+                <p class="about-detail">Pour les curieux, je suis passionné de jeu vidéo et de cinéma, et je n'ai d'ailleurs pas peur d'expérimenter dans ces domaines. J'aime créer et j'ai toujours envie de découvrir de nouvelles expériences !</p>
+                <dl class="project-metadata">
+                    <div><dt>Recherche :</dt><dd>Stage 11 semaines</dd></div>
+                    <div><dt>Durée :</dt><dd>avril - juin</dd></div>
+                    <div><dt>Formation :</dt><dd>BUT MMI Béziers</dd></div>
+                </dl>
+                <div class="project-actions">
+                    <a class="open-gdd-button" href="mailto:">Me contacter</a>
+                    <a class="open-gdd-button" href="_assets/cv.pdf" target="_blank">Mon CV</a>
+                </div>
             </div>
+        </div>
+        <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
+    </section>
+
+    <section class="window" id="cv" aria-labelledby="cv-title">
+        <div class="titlebar">
+            <button class="window-button close-button" aria-label="Fermer"></button>
+            <span class="window-title" id="cv-title">CV</span>
+            <button class="window-button maximize-button" aria-label="Agrandir"></button>
+            <button class="window-button minimize-button" aria-label="Réduire"></button>
+        </div>
+        <div class="window-content gdd-content">
+            <img class="gdd-document" src="_assets/images/os/cv.png" alt="">
         </div>
         <button class="resize-handle" type="button" aria-label="Redimensionner la fenêtre"></button>
     </section>
@@ -124,7 +160,7 @@
         <div class="window-content">
             <div class="project-browser">
                 <div class="project-toolbar">
-                    <img src="_assets/images/os/icons/workspace.png" alt="">
+                    <img src="_assets/images/os/icons/OS_icon_16.png" alt="">
                     <span>Bureau</span>
                     <span class="project-path-separator">›</span>
                     <strong>Projets</strong>
@@ -156,7 +192,7 @@
                         <span class="project-team">Personnel</span>
                     </button>
                     <button class="project-entry" type="button" data-project="thomas-os" data-window="project-detail-thomas-os">
-                        <span class="project-name"><img src="_assets/images/os/icons/workspace.png" alt=""><span>Thomas_OS</span></span>
+                        <span class="project-name"><img src="_assets/images/os/icons/Icon_Thomas_OS_Project.png" alt=""><span>Thomas_OS</span></span>
                         <span class="project-year">2026</span>
                         <span class="project-team">Personnel</span>
                     </button>
@@ -205,7 +241,7 @@
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
                         <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
-                        <div><dt>Nombre d'heure</dt><dd>60h</dd></div>
+                        <div><dt>Nombre d'heures</dt><dd>60h</dd></div>
 
                     </dl>
                 </section>
@@ -258,13 +294,13 @@
                 </header>
                 <section class="project-copy">
                     <p class="project-important-figma-note">Présentation :</p>
-                    <p class="project-detail-note">Dans le cadre d'un devoir D'UX/UI nous devions réaliser de façon individuelle une Maquette ainsi que son prototype dans Figma.
-                        Le prototype à pour but d'être une application qui permet au étudiant de trouver une sortie proche de chez eux et de la réserver </p>
+                    <p class="project-detail-note">Dans le cadre d'un devoir d'UX/UI, nous devions réaliser de façon individuelle une maquette ainsi que son prototype dans Figma.
+                        Le prototype a pour but d'être une application qui permet aux étudiants de trouver une sortie proche de chez eux et de la réserver.</p>
 
                     <p class="project-important-figma-note">Compétences :</p>
                     <p class="project-detail-note">-> Création d'une arborescence ainsi que d'un wireframe réfléchis</p>
                     <p class="project-detail-note">-> Développement de la maquette et du prototype</p>
-                    <p class="project-detail-note">-> Questionnement sur l'UX/UI afin de répondre a un parcours utilisateur</p>
+                    <p class="project-detail-note">-> Questionnement sur l'UX/UI afin de répondre à un parcours utilisateur</p>
                 </section>
                 <figure class="project-media project-media-video">
                     <iframe src="https://embed.figma.com/design/sw4l5fsevLj3vEWPRTd0Eb/Projet-Figma-Sorti-z?node-id=103-487&amp;embed-host=share" title="Maquette Figma interactive" loading="lazy" allowfullscreen></iframe>
@@ -274,7 +310,7 @@
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
                         <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
-                        <div><dt>Nombre d'heure</dt><dd>20h</dd></div>
+                        <div><dt>Nombre d'heures</dt><dd>20h</dd></div>
                     </dl>
                 </section>
                 <div class="project-actions">
@@ -308,24 +344,24 @@
         <div class="window-content">
             <article class="project-detail">
                 <header class="project-header project-banner-header">
-                    <h1 class="project-cinema-title">le vice</h1>
+                    <h1 class="project-cinema-title">Le vice</h1>
                 </header>
                 <section class="project-copy">
                     <p class="project-important-cinema-note">Présentation : </p>
-                    <p class="project-detail-note">Le vice est un court métrage réalisé dans le cadre du BUT MMI en groupe de 5 sur 5 jours qui avait pour but de faire la promotion d'un produit de façon détourné</p>
+                    <p class="project-detail-note">Le vice est un court métrage réalisé dans le cadre du BUT MMI en groupe de 5 sur 5 jours qui avait pour but de faire la promotion d'un produit de façon détournée.</p>
 
                     <p class="project-important-cinema-note">Synopsis :</p>
-                    <p class="project-detail-note">Paco Giovannetti, Patron d'entreprise, a fait appel au service d'une mystérieuse Alicia Morel afin de récupérer un bien familiale qui lui avait été volé</p>
-                    <p class="project-detail-note">Ils décident alors de conclure cette échange mais Paco avait en réalité pour but de la trahir heureusement Alicia à plus d'un tout dans son sac et compte bien repartir avec son Argent.</p>
+                    <p class="project-detail-note">Paco Giovannetti, patron d'entreprise, a fait appel aux services d'une mystérieuse Alicia Morel afin de récupérer un bien familial qui lui avait été volé.</p>
+                    <p class="project-detail-note">Ils décident alors de conclure cet échange, mais Paco avait en réalité pour but de la trahir. Heureusement, Alicia a plus d'un tour dans son sac et compte bien repartir avec son argent.</p>
 
                     <p class="project-important-cinema-note">Contexte : </p>
-                    <p class="project-detail-note">Je suis passionné de cinéma et j'ai de nombreuses expérience dans ce domaine notamment de façon professionnelle avec la figuration je suis à l'aise que ce soit devant ou derrière la caméra, alors n'hésitez pas à faire appelle à moi si besoin, si vous êtes curieux de voir mon projet le plus aboutit je vous renvoie vers mon film de BAC juste <a href="https://www.youtube.com/watch?v=rbHQxh3ATJ0" target="_blank" style="text-decoration: none;">ici</a></p>
+                    <p class="project-detail-note">Je suis passionné de cinéma et j'ai de nombreuses expériences dans ce domaine, notamment de façon professionnelle avec la figuration. Je suis à l'aise, que ce soit devant ou derrière la caméra, alors n'hésitez pas à faire appel à moi si besoin. Si vous êtes curieux de voir mon projet le plus abouti, je vous renvoie vers mon film de bac juste <a href="https://www.youtube.com/watch?v=rbHQxh3ATJ0" target="_blank" style="text-decoration: none;">ici</a>.</p>
 
                     <p class="project-important-cinema-note">Compétences :</p>
 
                     <p class="project-detail-note">-> Réalisation et écriture du scénario</p>
                     <p class="project-detail-note">-> Acteurs et écriture des dialogues</p>
-                    <p class="project-detail-note">-> Montage du court-métrage</p>
+                    <p class="project-detail-note">-> Montage du court métrage</p>
                     
                 </section>
                 <figure class="project-media project-media-video">
@@ -336,7 +372,7 @@
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
                         <div><dt>Equipe</dt><dd>BUT MMI</dd></div>
-                        <div><dt>Nombre d'heure</dt><dd>40h</dd></div>
+                        <div><dt>Nombre d'heures</dt><dd>40h</dd></div>
                     </dl>
                 </section>
                 <div class="project-actions">
@@ -374,19 +410,19 @@
                 </header>
                 <section class="project-copy">
                     <p class="project-important-the-longing-note">Présentation :</p>
-                    <p class="project-detail-the-longing-note">Réalisation d'une conférence d'une heure autour du jeu vidéo The Longing, questionnant la notion de jeu ainsi que la place du joueur et son rapport au temps. J'ai réalisé cette conférence dans le cadre d'un projet personnel qui m'a pris plusieurs mois
+                    <p class="project-detail-the-longing-note">Réalisation d'une conférence d'une heure autour du jeu vidéo The Longing, questionnant la notion de jeu ainsi que la place du joueur et son rapport au temps. J'ai réalisé cette conférence dans le cadre d'un projet personnel qui m'a pris plusieurs mois.
 </p>                
                     <p class="project-important-the-longing-note">Contexte :</p>
                     <p class="project-detail-note">
-                    Bien que ce projet peux sembler hors contexte en réalité il est celui qui me tient le plus à coeur, Je suis passionnée de jeu vidéo et ce projet fut pour moi
-                        une véritable épreuve que j'avais grandement sous estimé, j'ai voulu abandonner plusieurs fois, mais j'ai finalement finis par présenter cette conférence devant mes camarades
-                        j'aimerai que ce projet illustre ma capacité à réaliser un projet d'envergure sur plusieurs mois de façon entièrement autonome</p>
+                    Bien que ce projet peut sembler hors contexte, en réalité il est celui qui me tient le plus à cœur. Je suis passionné de jeu vidéo et ce projet fut pour moi
+                        une véritable épreuve que j'avais grandement sous-estimée. J'ai voulu abandonner plusieurs fois, mais j'ai finalement fini par présenter cette conférence devant mes camarades.
+                        J'aimerais que ce projet illustre ma capacité à réaliser un projet d'envergure sur plusieurs mois de façon entièrement autonome.</p>
 
                     <p class="project-important-the-longing-note">Compétences :</p>
                     <p class="project-detail-the-longing-note">
-                        <p>-> écriture et analyse d'une oeuvre vidéo ludique</p>
+                        <p>-> Écriture et analyse d'une œuvre vidéoludique</p>
                         <p>-> Réalisation du support visuel</p>
-                        <p>-> travail de mise en voix</p>
+                        <p>-> Travail de mise en voix</p>
                         <p>-> Réalisation de l'affiche ainsi que de la communication autour du projet</p>
                     </p>
                 </section>
@@ -398,7 +434,7 @@
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2025-2026</dd></div>
                         <div><dt>Equipe</dt><dd>solo</dd></div>
-                        <div><dt>Nombre d'heure</dt><dd>120h</dd></div>
+                        <div><dt>Nombre d'heures</dt><dd>120h</dd></div>
                     </dl>
                 </section>
                 <div class="project-actions">
@@ -453,27 +489,27 @@
                 </header>
                 <section class="project-copy">
                     <p class="project-important-note">Présentation :</p>
-                    <p class="project-detail-note">Création de mon portfolio sur un total de 1 mois , en solo sur mon temps libre. Mon objectif avec ce projet était d'avoir un portfolio original, représentatif de mes compétences et de mes différents projets. Pour la réalisation du portfolio, j'ai utilisé du HTML, du CSS et du JavaScript.</p>
+                    <p class="project-detail-note">Création de mon portfolio sur un total de 1 mois, en solo sur mon temps libre. Mon objectif avec ce projet était d'avoir un portfolio original, représentatif de mes compétences et de mes différents projets. Pour la réalisation de ce portfolio, j'ai utilisé du HTML, du CSS et du JavaScript.</p>
                     <p class="project-detail-note">La création de ce portfolio a été grandement inspirée par le portfolio d'Antoine Rey (game designer), qui m'a donné envie de faire le mien, avec mes moyens et mes compétences.</p>
 
                     <p class="project-important-note">Utilisation de l'IA :</p>
-                    <p class="project-detail-note">J'ai eu recours à l'IA afin de réaliser ce projet, mais zéro vibe coding je l'ai utilisée comme un outil pour prototyper, corriger des erreurs et générer des morceaux de code. J'ai dû y faire appel principalement par manque de temps, mais je suis en mesure d'expliquer ou de modifier le code qui a été généré.</p>
-                    <p class="project-detail-note">la création,le design et les contenus sont de moi.</p>
+                    <p class="project-detail-note">J'ai eu recours à l'IA afin de réaliser ce projet, mais zéro vibe coding, je l'ai utilisée comme un outil pour prototyper, corriger des erreurs et générer des morceaux de code. J'ai dû y faire appel principalement par manque de temps, mais je suis en mesure d'expliquer ou de modifier le code qui a été généré.</p>
+                    <p class="project-detail-note">La création, le design et les contenus sont de moi.</p>
 
                     <p class="project-important-note">Compétences :</p>
                     <p class="project-detail-note">-> Conception du design et de son amélioration</p>
                     <p class="project-detail-note">-> Amélioration de mes compétences en HTML, CSS et JavaScript</p>
-                    <p class="project-detail-note">-> Tenir un projet sur le long terme en faisant des commits régulier</p>
+                    <p class="project-detail-note">-> Tenir un projet sur le long terme en faisant des commits réguliers</p>
                 </section>
-                <figure class="project-media">
-                    <figcaption>Image ou vidéo du projet</figcaption>
+                <figure class="project-media project-media-video">
+                    <img src="_assets/images/project/Thomas_OS_Screen.png" alt="Capture d'écran de Thom_OS à l'ouverture du site">
                 </figure>
                 <section class="project-copy project-copy-secondary">
                     <h2>Informations</h2>
                     <dl class="project-metadata">
                         <div><dt>Année</dt><dd>2026</dd></div>
                         <div><dt>Equipe</dt><dd>solo</dd></div>
-                        <div><dt>Nombre d'heure</dt><dd>100h</dd></div>
+                        <div><dt>Nombre d'heures</dt><dd>100h</dd></div>
                     </dl>
                 </section>
                 <div class="project-actions">

@@ -55,6 +55,7 @@ function closeWindow(windowElement) {
     windowElement.classList.remove('open', 'closeAnim');      // fin de l'animation : on cache vraiment
   }, { once: true });
   unloadGame(windowElement);
+  unselectAll();
 
   // la fenêtre qui était juste en dessous redevient la fenêtre active
   windowStack = windowStack.filter((item) => item !== windowElement);
@@ -77,7 +78,9 @@ function loadGame(windowElement) {
   if (!frame) return;
   if (!frame.getAttribute('src')) {
     frame.src = frame.dataset.src;
-    frame.addEventListener('load', () => frame.focus(), { once: true });
+    frame.addEventListener('load', () => {
+      if (frame.getAttribute('src')) frame.focus();
+    }, { once: true });
   } else {
     frame.focus();
   }
@@ -129,6 +132,7 @@ const menus = document.querySelectorAll('.menu');
 
 function closeAllMenus() {
   menus.forEach((menu) => menu.classList.remove('open'));
+  document.querySelector('.dropdown-section .dropdown-menu').parentElement.classList.remove('open');
 }
 
 menus.forEach((menu) => {
@@ -142,6 +146,23 @@ menus.forEach((menu) => {
 });
 
 document.addEventListener('click', closeAllMenus);
+
+document.querySelector('.dropdown-section .dropdown-menu').previousElementSibling.addEventListener('click', (event) => {
+  event.stopPropagation();
+  event.target.parentElement.classList.toggle('open');
+});
+
+document.querySelectorAll('.dropdown-section .dropdown-menu .menu-option').forEach((item) => {
+  item.addEventListener('click', () => {
+    document.documentElement.style.setProperty('--desktop-color', item.style.getPropertyValue('--desktop-color'));
+    document.querySelector('.dropdown-section .dropdown-menu .checked').classList.remove('checked');
+    item.classList.add('checked');
+  });
+});
+
+document.querySelector('.dropdown-section .dropdown-menu + .menu-option').addEventListener('click', () => {
+  document.querySelector('.dropdown-section .dropdown-menu .menu-option').click();
+});
 
 const projectEntries = document.querySelectorAll('.project-entry');
 
@@ -308,3 +329,5 @@ function keepInDesktop(windowElement) {
 }
 
 window.addEventListener('resize', () => windows.forEach(keepInDesktop));
+
+openWindow('about');

@@ -11,6 +11,14 @@
 @font-face {
   font-family: PanasChill;
   src: url("../_assets/images/os/font/panaschill/PanasChill.ttf") format("truetype");
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "Chivo Mono";
+  src: url("../_assets/images/os/font/chivomono/ChivoMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
 }
 
 * { box-sizing: border-box; }
@@ -73,6 +81,17 @@ body {
   cursor: pointer;
 }
 .button-menu:hover { background: var(--highlight); color: white; }
+.bar-menu img {
+  margin: 0 0.5rem;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.button-menu,
+.clock {
+  color: #000690;
+  text-shadow: 1px 1px #df3cf0;
+}
 .gap { flex: 1; }
 
 .desktop {
@@ -84,8 +103,11 @@ body {
 .item-section {
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
   gap: 1rem;
   width: 80px;
+  max-height: calc(100% - 2rem);
   margin: 1rem;
 }
 
@@ -96,6 +118,8 @@ body {
 
 
   display: grid;
+  width: 80px;
+  grid-template-columns: 100%;
   justify-items: center;
   padding: 0;
   font: inherit;
@@ -118,6 +142,12 @@ body {
   filter: var(--img-unfocused brightness(0.25));
   
 
+}
+
+.item-selected[data-window="projets"] { --img-filter: none; }
+.item-selected[data-window="projets"] .item-icon,
+body:has(#projets.open) .item[data-window="projets"] .item-icon {
+  content: url("../_assets/images/os/icons/dossier_ouvert.png");
 }
 
 .item-label {
@@ -154,7 +184,7 @@ body {
   color: white;
 }
 
-.dropdown-section { padding: 0.1rem 0 0.2rem; }
+.dropdown-section { position: relative; padding: 0.1rem 0 0.2rem; }
 .dropdown-section + .dropdown-section { border-top: 1px solid #898989; }
 
 .menu-option {
@@ -164,6 +194,32 @@ body {
 .menu-option:hover:not(.unavailable) {
   background: var(--highlight);
   color: white;
+}
+
+.dropdown-section .dropdown-menu { padding: 0.1rem 0 0.2rem; }
+.menu.open .dropdown-section .dropdown-menu {
+  display: none;
+  top: 0;
+  left: 100%;
+}
+.menu.open .dropdown-section.open .dropdown-menu { display: flex; }
+.dropdown-section.open > .menu-option:first-child {
+  background: var(--highlight);
+  color: white;
+}
+
+.dropdown-section .dropdown-menu .menu-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dropdown-section .dropdown-menu .menu-option::after {
+  content: "";
+  order: -1;
+  width: 12px;
+  height: 12px;
+  border: 1px solid black;
+  background: var(--desktop-color);
 }
 
 .checked { position: relative; }
@@ -217,7 +273,7 @@ body {
   .window.closeAnim { animation-duration: 1ms; }
 }
 
-/* --- Barre de titre --- */
+ 
 .titlebar {
   position: relative;             
   display: flex;
@@ -233,7 +289,7 @@ body {
 }
 .titlebar:active { cursor: grabbing; }
 
-.titlebar::before {                   /* GRILLE DE LA BARRE DE TITRE DES FENETRES */
+.titlebar::before {                  
   content: "";
   position: absolute;
   inset: 5px 6px;
@@ -254,7 +310,6 @@ body {
   text-overflow: ellipsis;
 }
 
-/* LES BOUTONS DU HEADER DES FENETRES */
 .window-button {
   position: absolute;
   top: 50%;
@@ -275,7 +330,7 @@ body {
 .maximize-button { right: 40px; }
 .minimize-button { right: 10px; }
 
-.maximize-button::after {             /* ICONE DU BOUTON MAXIMISER */
+.maximize-button::after {  
   content: "";
   position: absolute;
   top: 3px; bottom: 3px; left: 3px; right: 2px;
@@ -346,6 +401,78 @@ body {
   touch-action: none;
 }
 
+.about-detail {
+  width: 100%;
+  max-width: 900px;
+  min-width: 400px;
+  margin: 0 auto;
+  font: 15px "Chivo Mono", monospace;
+  line-height: 1.4;
+}
+
+.about-title-detail {
+  margin: 0;
+  padding: 0 0 12px;
+  color:#3038d6 ;
+  font: 32px PanasChill, monospace;
+  text-align: left;
+}
+
+#about .project-detail {
+  gap: 20px;
+  padding-bottom: 18px;
+  font-family: "Chivo Mono", monospace;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+#about.maximized .project-detail {
+  padding-top: 48px;
+}
+
+#about .project-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+#about .project-header > div {
+  flex: 1 1 260px;
+}
+
+#about .project-header .about-detail {
+  min-width: 0;
+}
+
+#about .project-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border: 5px solid #dbdbdb;
+  outline: 1px solid black;
+  background: var(--menu-color);
+  box-shadow: 3px 2px 2px #782081;
+  text-align: center;
+}
+
+#about .project-metadata dt,
+#about .project-metadata dd {
+  color: black;
+  line-height: 1.2;
+}
+
+#about .project-metadata dt {
+  margin-bottom: 2px;
+  color: #3038d6;
+  font-family: PanasChill, monospace;
+}
+
+#about .open-gdd-button {
+  font-family: PanasChill, monospace;
+  font-weight: 400;
+}
+
 .window.maximized .resize-handle,
 .window.minimized .resize-handle { display: none; }
 
@@ -366,6 +493,7 @@ body {
   height: min(430px, calc(100dvh - 90px));
 }
 
+#about,
 .project-detail-window {
   --detail-width: min(700px, calc(100vw - 40px));
   --left: max(20px, min(38vw, 470px, calc(100vw - var(--detail-width) - 20px)));
@@ -374,6 +502,7 @@ body {
   height: min(760px, calc(100dvh - 110px));
 }
 
+#about .window-content,
 #projets .window-content,
 .project-detail-window .window-content { padding: 0; }
 
@@ -390,15 +519,16 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 10px;
+  padding: 0 8px;
   border-bottom: 1px solid #999;
   background: #e5e5e5;
   color: #555;
 }
 
 .project-toolbar img {
-  width: 20px;
-  height: 20px;
+  margin: 0 4px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -666,7 +796,8 @@ body {
 
 a.open-gdd-button { text-decoration: none; }
 
-.gdd-window {
+.gdd-window,
+#cv {
   --gdd-width: min(850px, calc(100vw - 40px));
   --left: max(20px, min(12vw, 150px, calc(100vw - var(--gdd-width) - 20px)));
   --top: 55px;
@@ -677,6 +808,11 @@ a.open-gdd-button { text-decoration: none; }
 .gdd-window .gdd-content {
   padding: 0;
   background: black;
+}
+
+#cv .gdd-content {
+  padding: 0;
+  background: var(--menu-color);
 }
 
 .gdd-document {
@@ -695,6 +831,12 @@ a.open-gdd-button { text-decoration: none; }
   max-width: 900px;
   min-width: 400px;
   margin-inline: auto;
+}
+
+.project-detail-note,
+.project-detail-the-longing-note,
+.project-copy > p:not([class]) {
+  font-family: "Chivo Mono", monospace;
 }
 
 .project-important-note {
@@ -724,7 +866,8 @@ a.open-gdd-button { text-decoration: none; }
   overflow-wrap: anywhere;
 }
 
-.project-copy-secondary h2 {
+.project-copy-secondary h2,
+.project-copy-secondary-cinema h2 {
   margin: 0 0 12px;
   font-size: 24px;
   font-weight: 400;
@@ -772,6 +915,11 @@ a.open-gdd-button { text-decoration: none; }
   background: transparent;
   font-size: 16px;
   color: #555;
+}
+
+.project-media-video img {
+  display: block;
+  width: 100%;
 }
 
 .project-media-video video{
@@ -885,7 +1033,7 @@ a.open-gdd-button { text-decoration: none; }
     --top: 48px;
     width: calc(100vw - 24px);
     height: calc(100dvh - 72px);
-    min-width: 400px;
+    min-width: min(400px, calc(100vw - 24px));
     min-height: 300px;
 }
 
@@ -899,7 +1047,7 @@ a.open-gdd-button { text-decoration: none; }
 
 .project-important-the-longing-note {
   color : #693f2b;
-  font-size: 20px;
+  font-size: 24px;
 }
 
 .window-content.the-longing {
@@ -934,7 +1082,32 @@ a.open-gdd-button { text-decoration: none; }
 
 
 
+@media (pointer: coarse) {
+  .menu-option {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .window-button::before {
+    content: "";
+    position: absolute;
+    inset: -11px -6px;
+  }
+}
+
 @media (max-width: 600px) {
+  .menu:last-of-type .dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+
+  .menu.open .dropdown-section .dropdown-menu {
+    position: static;
+    width: auto;
+    outline: none;
+    box-shadow: none;
+  }
+
   :root {
     --frame-top: 6px;
     --frame-side: 6px;
@@ -953,6 +1126,7 @@ a.open-gdd-button { text-decoration: none; }
     width: calc(100vw - 24px);
   }
 
+  #about,
   .project-detail-window {
     --left: 12px;
     --top: 58px;
@@ -960,12 +1134,17 @@ a.open-gdd-button { text-decoration: none; }
   }
 
   .gdd-window,
+  #cv,
   .game-window,
   .figma-window {
     --left: 12px;
     --top: 48px;
     width: calc(100vw - 24px);
     height: calc(100dvh - 72px);
+  }
+
+  .about-detail {
+    min-width: 0;
   }
 
   .project-detail {
@@ -984,8 +1163,15 @@ a.open-gdd-button { text-decoration: none; }
     height: 52px;
   }
 
+  .project-detail > *,
+  .project-banner,
+  .project-detail-note,
+  .project-important-note {
+    min-width: 0 !important;
+  }
+
   .project-media {
-    min-height: 190px;
+    min-height: 0;
   }
 
   .project-list-header,
